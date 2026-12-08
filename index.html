@@ -809,8 +809,17 @@ body {
   text-size-adjust: 100%;
 }
 dialog { max-height: calc(92dvh / var(--layout-scale)); overflow: auto; }
-#method .section-lead { row-gap: 1.1rem; }
+#method .section-lead {
+  grid-template-columns: max-content minmax(0, 1fr);
+  grid-template-rows: max-content 1fr;
+  align-items: start;
+  column-gap: clamp(1.5rem, calc(2 * var(--layout-vw)), 2.5rem);
+  row-gap: 1.1rem;
+}
+#method .section-lead > p { grid-column: 2; grid-row: 1 / span 2; max-width: none; }
 .method-intro-button {
+  grid-column: 1;
+  grid-row: 2;
   justify-self: start;
   min-height: 3.55rem;
   padding: .9rem 1.6rem;
@@ -897,7 +906,7 @@ dialog { max-height: calc(92dvh / var(--layout-scale)); overflow: auto; }
               <circle cx="12" cy="12" r="11" fill="currentColor"/>
               <path d="M10 7.5v9l7-4.5z" fill="var(--hero-demo-fill)"/>
             </svg>
-            Demo
+            Try it
           </a>
           <a class="button hero-action" href="https://github.com/TaobaoTmall-AlgorithmProducts/wearact" target="_blank" rel="noopener noreferrer">
             <svg class="hero-action-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="currentColor">
@@ -950,12 +959,12 @@ dialog { max-height: calc(92dvh / var(--layout-scale)); overflow: auto; }
           <div class="hero-quality-content">
             <dl class="hero-stats">
               <div><dt>WearAct-Bench overall score <span>at 720p</span></dt><dd>91.12<span> / 100</span></dd></div>
-              <div><dt>Streaming throughput FPS <span>for 720p on single B200</span></dt><dd>30.55<span> fps</span></dd></div>
+              <div><dt>Streaming throughput FPS <span>for 720p optimized deployment</span></dt><dd>30.55<span> fps</span></dd></div>
               <div><dt>Per-frame latency <span>under continuous input</span></dt><dd>537<span> ms</span></dd></div>
             </dl>
-            <a class="figure-link" href="https://img.alicdn.com/imgextra/i1/O1CN018V2LRPETzsH4ZEmE_!!6000000000541-2-tps-2250-1380.png" target="_blank" rel="noopener"
+            <a class="figure-link" href="https://img.alicdn.com/imgextra/i4/O1CN01cWE9vHtAfbJ4ZEmE_!!6000000001316-2-tps-2250-1380.png" target="_blank" rel="noopener"
                data-figure data-caption="Try-on quality versus streaming throughput">
-              <img src="https://img.alicdn.com/imgextra/i1/O1CN018V2LRPETzsH4ZEmE_!!6000000000541-2-tps-2250-1380.png" width="2250" height="1380" loading="lazy" decoding="async"
+              <img src="https://img.alicdn.com/imgextra/i4/O1CN01cWE9vHtAfbJ4ZEmE_!!6000000001316-2-tps-2250-1380.png" width="2250" height="1380" loading="lazy" decoding="async"
                    alt="WearAct scores 91.12 on WearAct-Bench and reaches 30.55 frames per second on B200 in the quality-versus-speed comparison.">
               <span class="figure-enlarge">View full size</span>
             </a>
@@ -1414,7 +1423,7 @@ dialog { max-height: calc(92dvh / var(--layout-scale)); overflow: auto; }
       <div class="wrap">
         <header class="section-lead">
           <h2 id="method-title">Our Method</h2>
-          <p>WearAct learns how garments move from paired videos, aligns the first frame with an image try-on, and distills the result into a two-step streaming model.</p>
+          <p>We develop an efficient pipeline that constructs training triplets consisting of a source video, a garment image, and a target video with interaction-rich content. Then we design a multi-task training paradigm that benefits video virtual try-on with other related tasks, e.g., image try-on, general video editing, etc. To optimize interaction responses, we propose event-guided streaming reinforcement learning that explores forked rollouts near interaction events, and calculates rewards not only based on the current chunk but also considers future trajectories. We also propose WearAct-Bench, a benchmark that measures garment fidelity, long-term consistency, and interaction correctness.</p>
           <button class="button method-intro-button" id="watch-introduction" type="button"
                   aria-haspopup="dialog" aria-controls="intro-film-dialog">
             <span class="play-icon" aria-hidden="true"></span>Watch the Introduction Video
@@ -1516,7 +1525,7 @@ dialog { max-height: calc(92dvh / var(--layout-scale)); overflow: auto; }
             <figcaption><strong>Blinded human evaluation.</strong> Across baselines, 21 annotators preferred WearAct in 50.0–71.5% of judgments.</figcaption>
           </figure>
           <div class="benchmark-overview">
-            <p>The benchmark measures garment fidelity and preservation in general try-on, quality at the end of long streams, and correctness on 98 annotated garment interaction events.</p>
+            <p>The benchmark measures garment fidelity and preservation in general try-on, quality at the end of long streams, and correctness for interaction events.</p>
             <div class="benchmark-subset"><strong>182</strong><p>General try-on samples</p></div>
             <div class="benchmark-subset"><strong>34</strong><p>Long-horizon videos</p></div>
             <div class="benchmark-subset"><strong>70</strong><p>Interaction samples</p></div>

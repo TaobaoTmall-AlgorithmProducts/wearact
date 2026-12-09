@@ -353,7 +353,7 @@ bash demo/run.sh --single-gpu --gpus 0 --weights-dir ./weights
 | Vidu S2-Editing | 商业 API | 25.05 | 24.06 | 1.61 | 3.28 | 76.44 |
 | XMax-X2.1 | 商业 API | 23.18 | 24.64 | 2.56 | 3.57 | 76.95 |
 | Decart Lucy VTON3.6 | 商业 API | 26.84 | 25.49 | 2.85 | 4.00 | 84.84 |
-| **WearAct-480p (Ours)** | **两步因果流式** | **28.39** | **27.61** | **3.09** | **4.17** | **90.02** |
+| **WearAct-720p (Ours)** | **两步因果流式** | **28.39** | **27.61** | **3.09** | **4.17** | **90.02** |
 
 <div align="center">
   <img src="assets/figures/human_preference.png" width="92%" alt="21 人双盲人类偏好评测 GSB 结果">

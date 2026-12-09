@@ -1,0 +1,23 @@
+model_name: Wan2.2-TI2V-5B
+
+enable_tokencat: true
+tokencat_y_timestep_zero: true
+
+# First chunk uses four steps; subsequent chunks use two.
+denoising_step_list: [1000, 500]
+denoising_step_list_first_chunk: [1000, 750, 500, 250]
+warp_denoising_step: true
+
+# [B, F, C, H, W]; latent H,W are overridden by --wan-latent-hw.
+image_or_video_shape: [1, 20, 48, 52, 30]
+max_num_ref: 8
+num_frame_per_block: 2
+
+# --wan-local-attn-size (!= -1) overrides local_attn_size and forces
+# dynamic_ref_sink=true / sink_size=0; --wan-rope-mode sets the RoPE layout.
+dynamic_ref_sink: true
+sink_size: 0
+local_attn_size: 4
+
+model_kwargs:
+  timestep_shift: 5.0

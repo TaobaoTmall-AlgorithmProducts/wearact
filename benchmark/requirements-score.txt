@@ -1,0 +1,6 @@
+# Minimal dependencies for WearAct-Bench dataset download and Gemini VLM scoring only.
+# If you also run model batch inference (`benchmark/infer_bench.py`), install the unified root environment:
+#   pip install -r ../requirements.txt
+Pillow>=10.0.0
+requests>=2.31.0
+huggingface_hub>=0.26.0

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="186" height="20" viewBox="0 0 186 20" role="img" aria-label="Benchmark: Hugging Face">
+  <title>Benchmark: Hugging Face</title>
+  <linearGradient id="s" x2="0" y2="100%">
+    <stop offset="0" stop-color="#bbb" stop-opacity=".12"/>
+    <stop offset="1" stop-opacity=".12"/>
+  </linearGradient>
+  <clipPath id="r">
+    <rect width="186" height="20" rx="3.2" fill="#fff"/>
+  </clipPath>
+  <g clip-path="url(#r)">
+    <rect width="96" height="20" fill="#555555"/>
+    <rect x="96" width="90" height="20" fill="#CFA019"/>
+    <rect width="186" height="20" fill="url(#s)"/>
+  </g>
+  <g transform="translate(7,3)">
+  <circle cx="7" cy="6.8" r="5.3" fill="#FFD21E"/>
+  <circle cx="5.2" cy="5.5" r="0.75" fill="#24292F"/>
+  <circle cx="8.8" cy="5.5" r="0.75" fill="#24292F"/>
+  <path d="M4.8 7.5C5.2 9.0 8.8 9.0 9.2 7.5" stroke="#24292F" stroke-width="1.05" stroke-linecap="round" fill="none"/>
+  <circle cx="2.5" cy="9.6" r="1.55" fill="#FFD21E" stroke="#E5A50A" stroke-width="0.6"/>
+  <circle cx="11.5" cy="9.6" r="1.55" fill="#FFD21E" stroke="#E5A50A" stroke-width="0.6"/>
+</g>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
+    <text x="56.5" y="14.8" fill="#010101" fill-opacity=".3">Benchmark</text>
+    <text x="56.5" y="13.8" fill="#ffffff">Benchmark</text>
+    <text x="141.0" y="14.8" fill="#010101" fill-opacity=".3">Hugging Face</text>
+    <text x="141.0" y="13.8" fill="#ffffff">Hugging Face</text>
+  </g>
+</svg>

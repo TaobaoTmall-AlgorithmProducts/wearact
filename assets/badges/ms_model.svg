@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="146" height="20" viewBox="0 0 146 20" role="img" aria-label="Model: ModelScope">
+  <title>Model: ModelScope</title>
+  <linearGradient id="s" x2="0" y2="100%">
+    <stop offset="0" stop-color="#bbb" stop-opacity=".12"/>
+    <stop offset="1" stop-opacity=".12"/>
+  </linearGradient>
+  <clipPath id="r">
+    <rect width="146" height="20" rx="3.2" fill="#fff"/>
+  </clipPath>
+  <g clip-path="url(#r)">
+    <rect width="64" height="20" fill="#555555"/>
+    <rect x="64" width="82" height="20" fill="#82318E"/>
+    <rect width="146" height="20" fill="url(#s)"/>
+  </g>
+  <g transform="translate(7,3)" fill="#FFFFFF">
+  <rect x="1.5" y="4.5" width="1.6" height="5.0"/>
+  <rect x="3.1" y="2.9" width="1.6" height="1.6"/>
+  <rect x="3.1" y="9.5" width="1.6" height="1.6"/>
+  <rect x="10.9" y="4.5" width="1.6" height="5.0"/>
+  <rect x="9.3" y="2.9" width="1.6" height="1.6"/>
+  <rect x="9.3" y="9.5" width="1.6" height="1.6"/>
+  <rect x="6.2" y="4.7" width="1.6" height="4.6" fill="#C792EA"/>
+  <rect x="4.7" y="6.2" width="4.6" height="1.6" fill="#C792EA"/>
+</g>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
+    <text x="40.5" y="14.8" fill="#010101" fill-opacity=".3">Model</text>
+    <text x="40.5" y="13.8" fill="#ffffff">Model</text>
+    <text x="105.0" y="14.8" fill="#010101" fill-opacity=".3">ModelScope</text>
+    <text x="105.0" y="13.8" fill="#ffffff">ModelScope</text>
+  </g>
+</svg>

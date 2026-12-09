@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 运行时产物（体积大，不入库）
+src/streamedit/output/
+third_party/deps/
+third_party/tmp/
+*.log
+log.txt
+
+# 运行资产与模型权重（本地保留，不入库）
+# src/streamedit/assets/garment_reference/
+*.pth
+*.pt
+*.onnx
+*.safetensors
+*.zip
+*.mp4
+*.webm
+
+# 编辑器
+.DS_Store
+.idea/
+.vscode/
+# *png
+.qoder/
+ossutil_output/
+oss_worker/
+output/
+outputs/
+pretrained/
+utils/
+vllm_server/oss_config.json
+__pycache__
+logs_local/

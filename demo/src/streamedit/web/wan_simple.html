@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WearAct Streaming</title>
+  <link rel="stylesheet" href="studio.css?v=20261208-camera-local-fps22" />
+  <link rel="stylesheet" href="pipeline-timeline.css" />
+</head>
+<body>
+<header class="topbar">
+  <a class="brand-lockup" href="./" aria-label="WearAct Streaming home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="m4 7 5 14 5-10 5 10 5-14M4 7h5m10 0h5"/></svg></span><span class="brand">WearAct <em>Streaming</em></span></a>
+  <span class="brand-divider" aria-hidden="true"></span><span class="tagline" data-i18n="tagline">参考图实时换装</span>
+  <div class="header-end"><span class="mode-badge">REAL-TIME EDITING</span><span id="langToggle" class="lang-seg" role="group" aria-label="Language"><button type="button" data-lang="zh">中文</button><button type="button" data-lang="en">EN</button></span></div>
+</header><main class="studio-shell"><div class="workspace"><div class="workspace-head"><div><div class="eyebrow" data-i18n="studio_workspace">实时试衣工作台</div><h1 data-i18n="studio_title">A new look. Every frame.</h1><p data-i18n="studio_subtitle">选择画面与服饰，让新的造型自然发生。</p></div></div><div class="res-banner camera-quality-notice" id="resBanner" style="display:none" role="status" aria-live="polite" aria-atomic="true"><span class="res-ico" aria-hidden="true">i</span><span id="resBannerText"></span></div><div id="codecFallbackNotice" class="res-banner camera-quality-notice codec-fallback-notice" style="display:none" role="status" aria-live="polite" aria-atomic="true"><span class="res-ico" aria-hidden="true">i</span><span id="codecFallbackNoticeText"></span></div><section id="comparisonStage" class="stage" aria-label="Video comparison">
+  <div class="vpanel source-panel">
+    <div class="vpanel-head">
+      <div class="source-heading"><h2 class="vp-title module-title"><span class="panel-number module-index">01</span><span data-i18n="src_title">原始画面</span></h2><span id="sourceSeg" class="seg" role="tablist">
+          <button id="segCamera" type="button" class="on" data-src="camera" data-i18n="seg_camera">摄像头</button>
+          <button id="segMp4" type="button" data-src="mp4" data-i18n="seg_video">上传视频</button>
+        </span></div>
+      <span class="src-controls">
+        <span id="cameraAspectSeg" class="seg camera-aspect-seg" role="group" aria-label="Camera aspect ratio">
+          <button type="button" data-camera-orientation="portrait" data-i18n="camera_aspect_portrait" aria-pressed="true">竖屏</button>
+          <button type="button" data-camera-orientation="landscape" data-i18n="camera_aspect_landscape" aria-pressed="false">横屏</button>
+          <button type="button" data-camera-orientation="original" data-i18n="camera_aspect_original" aria-pressed="false">原始尺寸</button>
+        </span>
+        <input id="videoFile" type="file" accept="video/*" style="display:none" />
+        <span id="videoFileStatus" role="status" style="font-size:11px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:none"></span>
+      </span>
+    </div>
+    <div class="media-box">
+      <canvas id="sourceAmbient" class="media-ambient" aria-hidden="true"></canvas>
+      <video id="camera" autoplay muted playsinline></video>
+      <div id="cropMask" class="crop-mask"></div>
+      <div id="cameraOverlay" class="overlay"><div class="empty-visual camera-visual"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="17" width="44" height="34" rx="8"/><path d="m21 17 4-7h14l4 7"/><circle cx="32" cy="34" r="10"/><path d="M17 24h3"/></svg></div><h2 class="empty-title" data-i18n="studio_source_hint">从镜头开始</h2>
+        <button id="startCameraBtn" type="button" class="start-btn" data-i18n="start_camera">开启摄像头</button>
+        <div class="hint" data-i18n="studio_camera_note">仅采集画面，不录制声音。</div>
+      </div>
+    </div>
+  </div>
+  <div class="vpanel result-panel">
+    <div class="vpanel-head">
+      <h2 class="vp-title module-title"><span class="panel-number module-index">02</span><span data-i18n="out_title">编辑结果</span></h2><span id="studioRunStatus" class="run-status" role="status" aria-live="polite" data-state="ready" data-i18n="studio_ready">准备开始</span>
+    </div>
+    <div id="outputMediaBox" class="media-box">
+      <canvas id="outputAmbient" class="media-ambient" aria-hidden="true"></canvas>
+      <img id="outputImg" alt="编辑输出" data-i18n-alt="output_img_alt" />
+      <canvas id="outputCanvas" style="display:none"></canvas>
+      <video id="outputResult" playsinline controls style="display:none; position:absolute; inset:0; z-index:4;"></video>
+      <div class="output-view-actions">
+        <button id="fullscreenCompareBtn" type="button" class="output-fullscreen-btn fullscreen-compare-btn" hidden aria-pressed="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg>
+          <span id="fullscreenCompareLabel" data-i18n="fullscreen_compare">对比模式</span>
+        </button>
+      <button id="outputFullscreenBtn" type="button" class="output-fullscreen-btn" style="display:none" aria-pressed="false">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" /></svg>
+        <span id="outputFullscreenLabel">全屏查看</span>
+      </button>
+      </div>
+      <button id="downloadBubble" type="button" aria-haspopup="dialog" aria-controls="downloadChoiceDialog" class="download-bubble" style="display:none" data-i18n="download_done">✨ 编辑完成 · 下载</button>
+      <dialog id="downloadChoiceDialog" class="download-choice-dialog" aria-labelledby="downloadChoiceTitle" aria-describedby="downloadChoiceHint">
+        <h2 id="downloadChoiceTitle" data-i18n="download_choice_title">选择下载内容</h2>
+        <p id="downloadChoiceHint" class="download-choice-hint" data-i18n="download_choice_hint">选择一种保存方式</p>
+        <button type="button" class="download-choice-option" data-download-kind="comparison">
+          <span class="download-choice-icon" aria-hidden="true">▥</span>
+          <span class="download-choice-copy"><span class="download-choice-title" data-i18n="download_comparison">拼接对比视频</span><span class="download-choice-desc" data-i18n="download_comparison_hint">输入视频、参考图与输出视频并排展示。</span></span>
+          <span class="download-choice-format">MP4</span>
+        </button>
+        <button type="button" class="download-choice-option" data-download-kind="assets">
+          <span class="download-choice-icon" aria-hidden="true">▣</span>
+          <span class="download-choice-copy"><span class="download-choice-title" data-i18n="download_assets">Separate files</span><span class="download-choice-desc" data-i18n="download_assets_hint">Recorded input video, reference image and output, packaged in a ZIP.</span></span>
+          <span class="download-choice-format">ZIP</span>
+        </button>
+        <button id="downloadChoiceCancel" type="button" class="download-choice-cancel" data-i18n="download_cancel">取消</button>
+      </dialog>
+
+      <div id="outputIdleOverlay" class="overlay">
+        <div class="empty-visual garment-visual"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="m24 15-16 9 9 17 9-5v31h28V36l9 5 9-17-16-9c-3 10-29 10-32 0Z"/><path d="M24 15c4 15 28 15 32 0M26 58h28"/><path class="garment-thread" d="m34 37 6 6 11-12"/></svg></div><h2 class="empty-title" data-i18n="studio_idle_title">新的造型，从这里开始</h2><div class="hint" data-i18n="studio_idle_hint">开启摄像头或上传视频，再选择一件喜欢的服饰。</div>
+      </div>
+      <div id="outputWaitOverlay" class="overlay wait-overlay" style="display:none">
+        <div id="outputWaitIco" class="idle-ico">👤</div>
+        <div id="outputWaitHint" class="hint" data-i18n="face_camera">请正对摄像头</div>
+      </div>
+      <div id="outputStartOverlay" class="overlay wait-overlay" style="display:none">
+        <div class="idle-ico spin">⏳</div>
+        <div id="outputStartHint" class="hint" data-i18n="busy_starting">正在启动</div>
+      </div>
+      <div id="outputToast" class="toast"></div>
+    </div>
+    <div id="latPanel" class="lat-wrap" style="display:none">
+      <div class="lat-head">
+        <span class="lat-title" data-i18n="lat_title">端到端时延分解（采集 → 上屏）</span>
+        <span id="latTotal" class="lat-total">-</span>
+      </div>
+      <div id="latBar" class="lat-bar"></div>
+      <div id="latLegend" class="lat-legend"></div>
+    </div>
+    <div id="stageTimingsPanel" class="stage-timings-wrap" style="display:none">
+      <div class="st-title" data-i18n="prof_title">性能分析（各阶段耗时 · 开启会略降性能）</div>
+      <div id="stageTimings" class="stats-grid"></div>
+    </div>
+  </div>
+</section>
+<footer class="workspace-footer"><span>WearAct Streaming</span><span data-i18n="studio_footer">Made for motion. Styled by you.</span></footer></div><aside class="cmdbar bottom-composer" aria-label="Style controls"><div class="style-head"><h2 class="module-title"><span class="panel-number module-index">03</span><span data-i18n="studio_style">Style &amp; direction</span></h2><p data-i18n="studio_style_hint">One reference. A whole new look.</p></div>
+<div class="bottom-reference"><label class="field-label" data-i18n="studio_reference">Reference garment</label>
+  <div class="reference-upload-row">
+    <button id="uploadReferenceBtn" type="button" class="reference-upload-button" aria-controls="refImage">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5" /></svg>
+      <span data-i18n="upload_reference">上传服饰参考图</span>
+    </button>
+    <span class="reference-upload-hint" data-i18n="upload_reference_hint">随时上传，替换当前参考图</span>
+  </div>
+  <a class="wardrobe-jump" href="#wardrobePanel" data-i18n="wardrobe_browse">浏览下方衣橱 ↓</a>
+</div>
+<div class="bottom-prompt"><div class="prompt-heading"><label class="field-label" for="prompt" data-i18n="studio_prompt">换装要求</label><p data-i18n="studio_prompt_hint">服饰描述将自动填入，你也可以补充细节。</p></div>
+  <div class="cmd-row">
+    <div id="refSlot" class="ref-slot">
+      <label id="refAdd" class="ref-add" for="refImage">＋</label>
+      <div id="refThumb" class="ref-thumb">
+        <img id="refThumbImg" alt="reference" />
+        <button id="refClear" type="button" class="ref-clear">×</button>
+      </div>
+      <input id="refImage" type="file" accept="image/*" style="display:none" />
+    </div>
+    <textarea id="prompt" class="cmd-input" aria-label="Styling instructions" rows="4" placeholder="描述你想要的编辑效果" data-i18n-ph="prompt_ph"></textarea>
+    <button id="send" type="button" class="send-fab"><span id="studioSendLabel" data-i18n="studio_generate">开始试衣</span></button>
+  </div>
+
+  <div id="peResult" class="pe-result" style="display:none"></div>
+  <div id="garmentCaption" class="garment-caption" style="display:none">
+    <span id="garmentCaptionStatus" role="status" aria-live="polite"></span>
+    <button id="garmentCaptionRetry" type="button" style="display:none" data-i18n="caption_retry">重新生成</button>
+  </div>
+</div>
+
+</aside>
+<section id="wardrobePanel" class="wardrobe-panel" aria-labelledby="wardrobeTitle">
+  <div class="wardrobe-head">
+    <h2 id="wardrobeTitle" class="module-title"><span class="panel-number module-index">04</span><span data-i18n="wardrobe_title">衣橱</span></h2>
+    <p data-i18n="wardrobe_hint">挑选参考服饰，轻松切换造型。</p>
+  </div>
+  <div class="scene-row wardrobe-groups"><div id="sceneChips" style="display:contents"></div></div>
+  <div id="cardsPop" class="cards-pop wardrobe-catalog" data-inline="true"></div>
+</section>
+</main><div class="legacy-hidden" hidden inert aria-hidden="true"><div class="runtime-settings" hidden aria-hidden="true">  <div class="latency-row">
+    <span id="netReadout" class="keep-min">-</span>
+    <span id="dispLatency" class="keep-min">-</span>
+    <span id="fpsReadout" class="keep-min">-</span>
+    <span id="sendHint" class="send-hint keep-min"></span>
+  </div>
+  <div class="cmd-foot minimal">
+    <label id="peToggle" class="pe-toggle keep-min"><input id="usePe" type="checkbox" checked style="width:auto" /> <span data-i18n="pe_toggle">提示词增强</span></label>
+    <label id="gateToggle" class="pe-toggle keep-min"><input id="dbgGateEnabled" type="checkbox" checked style="width:auto" /> <span data-i18n="gate_toggle">人物在场检测</span></label>
+    <label id="profToggle" class="pe-toggle keep-min"><input id="profileTimings" type="checkbox" style="width:auto" /> <span data-i18n="prof_toggle">性能分析</span></label>
+    <span class="kvreset-field keep-min">
+      <span data-i18n="upload_quality">上传清晰度</span>
+      <span id="upqTier" class="qtier">
+        <button type="button" data-upq="0.2" data-i18n="q_low">低</button>
+        <button type="button" data-upq="0.4" data-i18n="q_mid">中</button>
+        <button type="button" data-upq="0.6" data-i18n="q_high">高</button>
+        <button type="button" data-upq="auto" class="on" data-i18n="q_auto">自动</button>
+      </span>
+    </span>
+    <span class="kvreset-field keep-min">
+      <span data-i18n="download_quality">下载清晰度</span>
+      <span id="qtier" class="qtier">
+        <button type="button" data-q="20" data-i18n="q_low">低</button>
+        <button type="button" data-q="40" data-i18n="q_mid">中</button>
+        <button type="button" data-q="60" data-i18n="q_high">高</button>
+        <button type="button" data-q="auto" class="on" data-i18n="q_auto">自动</button>
+      </span>
+      <input id="downQualityUi" type="hidden" />
+    </span>
+    <span class="kvreset-field keep-min">
+      <span data-i18n="frame_speed">送帧速度</span>
+      <span id="fpsTier" class="qtier">
+        <button type="button" data-fps="40">40</button>
+        <button type="button" data-fps="36">36</button>
+        <button type="button" data-fps="32">32</button>
+        <button type="button" data-fps="30">30</button>
+        <button type="button" data-fps="28">28</button>
+        <button type="button" data-fps="24">24</button>
+        <button type="button" data-fps="22" class="on">22</button>
+        <button type="button" data-fps="20">20</button>
+        <button type="button" data-fps="16">16</button>
+        <button type="button" data-fps="12">12</button>
+        <button type="button" data-fps="8">8</button>
+      </span>
+    </span>
+  </div>
+</div>
+  <div class="row">
+    <div><input id="width" type="number" value="832" /></div>
+    <div><input id="height" type="number" value="1120" /></div>
+  </div>
+  <div class="row">
+    <div><input id="cameraFps" type="number" value="22" min="1" max="60" /></div>
+    <div><input id="fps" type="number" value="22" min="1" max="40" /></div>
+  </div>
+  <div class="row">
+    <div><input id="quality" type="number" value="0.6" min="0.1" max="1" step="0.01" /></div>
+  </div>
+  <input id="steps" type="number" value="2" min="1" max="8" />
+  <label><input id="smoothPlayback" type="checkbox" /> <span data-i18n="smooth_playback">平滑输出播放</span></label>
+  <div id="playbackDelayWrap" class="row">
+    <div><input id="targetQueueDelayMs" type="number" value="180" min="0" max="5000" step="50" /></div>
+    <div><input id="maxQueueDelayMs" type="number" value="180" min="0" max="8000" step="50" /></div>
+  </div>
+  <input id="kvResetFrames" type="number" value="600" min="0" step="1" />
+  <label><input id="useMaxTemporalIds" type="checkbox" checked /> <span data-i18n="max_temporal">最大时序 ID</span></label>
+  <div id="maxTemporalIdsWrap"><input id="maxTemporalIds" type="number" value="8" min="1" step="1" /></div>
+  <label><input id="freezeKvOnStatic" type="checkbox" /> <span data-i18n="freeze_kv">静止时冻结 KV</span></label>
+  <input id="staticDiffThresh" type="number" value="2.0" min="0" step="0.5" />
+</div>
+<canvas id="capture" style="display:none"></canvas>
+<div id="refLightbox" class="ref-lightbox"><img id="refLightboxImg" alt="reference enlarged" /></div>
+<script>window.WEARACT_SERVER_DEFAULTS = __SERVER_DEFAULTS__;</script>
+<script src="capture-geometry.js?v=20261125-crop-quality"></script><script src="file-stream.js?v=20261208-camera-local-fps22"></script><script src="mp4-demuxer.js"></script><script src="file-decoder.js"></script><script src="pipeline-timeline.js"></script><script src="preview-color.js?v=20261126-frame-render-r3"></script><script src="studio.js?v=20261208-cleanup"></script>
+</body>
+</html>

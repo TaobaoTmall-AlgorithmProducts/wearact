@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="20" viewBox="0 0 128 20" role="img" aria-label="arXiv: 2612.13700">
+  <title>arXiv: 2612.13700</title>
+  <linearGradient id="s" x2="0" y2="100%">
+    <stop offset="0" stop-color="#bbb" stop-opacity=".12"/>
+    <stop offset="1" stop-opacity=".12"/>
+  </linearGradient>
+  <clipPath id="r">
+    <rect width="128" height="20" rx="3.2" fill="#fff"/>
+  </clipPath>
+  <g clip-path="url(#r)">
+    <rect width="44" height="20" fill="#555555"/>
+    <rect x="44" width="84" height="20" fill="#B31B1B"/>
+    <rect width="128" height="20" fill="url(#s)"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
+    <text x="22.0" y="14.8" fill="#010101" fill-opacity=".3">arXiv</text>
+    <text x="22.0" y="13.8" fill="#ffffff">arXiv</text>
+    <text x="86.0" y="14.8" fill="#010101" fill-opacity=".3">2612.13700</text>
+    <text x="86.0" y="13.8" fill="#ffffff">2612.13700</text>
+  </g>
+</svg>

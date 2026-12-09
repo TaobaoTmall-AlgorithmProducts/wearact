@@ -1,0 +1,35 @@
+# Unified minimal runtime requirements for WearAct (inference, benchmark, and streaming web demo).
+# Install PyTorch 2.6+ / CUDA first, for example:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+
+# Core generative backbone & diffusion utilities
+diffusers>=0.32.0
+transformers>=4.49.0
+accelerate>=1.0.0
+safetensors>=0.4.5
+einops>=0.8.0
+omegaconf>=2.3.0
+ftfy>=6.2.0
+sentencepiece>=0.2.0
+regex
+tqdm>=4.66.0
+numpy>=1.26.0
+Pillow>=10.0.0
+
+# Video I/O & OpenCV (headless works across servers without X11)
+opencv-python-headless>=4.10.0
+imageio>=2.34.0
+imageio-ffmpeg>=0.5.1
+decord>=0.6.0
+av>=12.0.0
+
+# Hugging Face Hub & benchmark judge client
+huggingface_hub>=0.26.0
+requests>=2.31.0
+
+# Streaming Web Demo server & optional prompt enhancement client
+fastapi>=0.115.0
+uvicorn>=0.32.0
+websockets>=13.0
+openai>=1.50.0
+uvloop>=0.21.0; sys_platform != "win32"

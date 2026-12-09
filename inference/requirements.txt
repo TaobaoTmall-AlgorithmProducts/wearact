@@ -1,0 +1,4 @@
+# Uses the unified environment defined at the repository root.
+# Install CUDA-compatible torch & torchvision first, then run from repo root:
+#   pip install -r requirements.txt
+-r ../requirements.txt

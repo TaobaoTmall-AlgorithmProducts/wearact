@@ -1,0 +1,199 @@
+.wan-pipeline-timeline {
+  flex: 0 0 auto;
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin: 0 28px 10px;
+  color: var(--text, #1c1c1c);
+  background: var(--panel, #fff);
+  border: 1px solid var(--line, #e6e4dd);
+  border-radius: 12px;
+  box-shadow: var(--shadow, 0 1px 2px rgb(0 0 0 / 4%));
+  font-size: 12px;
+  line-height: 1.5;
+}
+.wan-pipeline-timeline[hidden] { display: none; }
+.wan-pipeline-timeline .wpt-heading {
+  padding: 9px 14px;
+  min-height: 40px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.wan-pipeline-timeline .wpt-body {
+  max-height: min(30vh, 300px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 14px 12px;
+  border-top: 1px solid var(--line, #e6e4dd);
+}
+.wan-pipeline-timeline .wpt-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding-top: 10px;
+}
+.wan-pipeline-timeline .wpt-start-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+}
+.wan-pipeline-timeline .wpt-start-input {
+  width: 90px;
+  margin: 0;
+  padding: 5px 8px;
+  min-height: 36px;
+  border: 1px solid var(--line, #e6e4dd);
+  border-radius: 6px;
+  background: var(--panel-2, #faf9f5);
+  color: inherit;
+  font: inherit;
+}
+.wan-pipeline-timeline .wpt-note {
+  margin: 6px 0;
+  color: #615f59;
+  overflow-wrap: anywhere;
+}
+.wan-pipeline-timeline .wpt-export {
+  margin-left: auto;
+  padding: 5px 12px;
+  min-height: 36px;
+  border: 1px solid var(--line, #e6e4dd);
+  border-radius: 6px;
+  background: var(--panel-2, #faf9f5);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.wan-pipeline-timeline .wpt-export:hover:not(:disabled) { background: #eeece6; }
+.wan-pipeline-timeline .wpt-export:disabled { opacity: .6; cursor: default; }
+.wan-pipeline-timeline .wpt-status {
+  margin: 8px 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.wan-pipeline-timeline[data-state="partial"] .wpt-status { color: #92400e; }
+.wan-pipeline-timeline[data-state="complete"] .wpt-status { color: #0f766e; }
+.wan-pipeline-timeline .wpt-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 8px 0;
+}
+.wan-pipeline-timeline .wpt-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.wan-pipeline-timeline .wpt-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+.wan-pipeline-timeline .wpt-range {
+  margin: 6px 0;
+  color: #615f59;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  overflow-wrap: anywhere;
+}
+.wan-pipeline-timeline .wpt-chart-scroll,
+.wan-pipeline-timeline .wpt-table-scroll {
+  max-width: 100%;
+  overflow: auto;
+  overscroll-behavior-x: contain;
+}
+.wan-pipeline-timeline .wpt-chart-scroll svg {
+  display: block;
+  width: 100%;
+  min-width: 980px;
+  height: auto;
+  color: #44403c;
+}
+.wan-pipeline-timeline .wpt-chart-scroll svg + svg { margin-top: 8px; }
+.wan-pipeline-timeline .wpt-grid { stroke: #d6d3d1; stroke-width: 1; }
+.wan-pipeline-timeline .wpt-lane { stroke: #e7e5e4; stroke-width: 1; }
+.wan-pipeline-timeline .wpt-lane-divider { stroke: #a8a29e; stroke-width: 1; stroke-dasharray: 4 3; }
+.wan-pipeline-timeline .wpt-axis-label,
+.wan-pipeline-timeline .wpt-chunk-label {
+  fill: currentColor;
+  font-size: 13px;
+  font-weight: 700;
+}
+.wan-pipeline-timeline .wpt-tick,
+.wan-pipeline-timeline .wpt-lane-label {
+  fill: currentColor;
+  font-size: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.wan-pipeline-timeline .wpt-bar-label {
+  fill: #fff;
+  font-size: 11px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  pointer-events: none;
+}
+.wan-pipeline-timeline .wpt-bar-value {
+  fill: #44403c;
+  font-size: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  pointer-events: none;
+}
+.wan-pipeline-timeline .wpt-row-total {
+  fill: currentColor;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.wan-pipeline-timeline .wpt-bar:focus rect { stroke: #1c1917; stroke-width: 2; }
+.wan-pipeline-timeline .wpt-statistics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 8px;
+  margin: 10px 0;
+}
+.wan-pipeline-timeline .wpt-stat {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px;
+  background: var(--panel-2, #faf9f5);
+  border: 1px solid var(--line, #e6e4dd);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.wan-pipeline-timeline .wpt-stat span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.wan-pipeline-timeline .wpt-stat .wpt-stat-secondary { color: #615f59; }
+.wan-pipeline-timeline .wpt-detail summary { padding: 8px 0; cursor: pointer; }
+.wan-pipeline-timeline .wpt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  text-align: left;
+}
+.wan-pipeline-timeline .wpt-table caption { padding: 8px 0; text-align: left; color: #615f59; }
+.wan-pipeline-timeline .wpt-table th,
+.wan-pipeline-timeline .wpt-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line, #e6e4dd);
+  vertical-align: top;
+  white-space: pre;
+}
+.wan-pipeline-timeline .wpt-table td { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.wan-pipeline-timeline summary:focus-visible,
+.wan-pipeline-timeline input:focus-visible,
+.wan-pipeline-timeline .wpt-chart-scroll:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+@media (max-width: 1000px) {
+  .wan-pipeline-timeline { margin: 0 10px 10px; }
+  .wan-pipeline-timeline .wpt-heading { min-height: 44px; }
+  .wan-pipeline-timeline .wpt-body { max-height: min(55vh, 460px); padding: 0 10px 10px; }
+  .wan-pipeline-timeline .wpt-statistics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wan-pipeline-timeline .wpt-start-input { min-height: 44px; font-size: 16px; }
+}
+@media (min-width: 1001px) and (max-height: 760px) {
+  body.wan-pipeline-host { height: auto; min-height: 100vh; overflow-y: auto; }
+  body.wan-pipeline-host > .stage { min-height: 320px; }
+  .wan-pipeline-timeline .wpt-body { max-height: min(30vh, 240px); }
+}

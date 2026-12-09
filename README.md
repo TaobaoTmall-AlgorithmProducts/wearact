@@ -354,7 +354,7 @@ Existing video try-on benchmarks test only short, passive clips. **WearAct-Bench
 | Vidu S2-Editing | Commercial API | 25.05 | 24.06 | 1.61 | 3.28 | 76.44 |
 | XMax-X2.1 | Commercial API | 23.18 | 24.64 | 2.56 | 3.57 | 76.95 |
 | Decart Lucy VTON3.6 | Commercial API | 26.84 | 25.49 | 2.85 | 4.00 | 84.84 |
-| **WearAct-480p (Ours)** | **Causal 2-Step** | **28.39** | **27.61** | **3.09** | **4.17** | **90.02** |
+| **WearAct-720p (Ours)** | **Causal 2-Step** | **28.39** | **27.61** | **3.09** | **4.17** | **90.02** |
 
 <div align="center">
   <img src="assets/figures/human_preference.png" width="92%" alt="Blinded Human Preference GSB Study">

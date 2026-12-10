@@ -294,8 +294,12 @@ class WanDiffusionWrapper(torch.nn.Module):
                 enable_tokencat=True,
                 tokencat_y_timestep_zero=bool(tokencat_y_timestep_zero))
         else:
-            cfg = CausalWan22Model.load_config(
-                model_name,
+            # ConfigMixin.load_config() only reads config.json; it does not merge
+            # model kwargs into the returned config. Apply the overrides explicitly,
+            # otherwise the model is built with the class defaults
+            # (local_attn_size=-1, tokencat_y_timestep_zero=False).
+            cfg = dict(CausalWan22Model.load_config(model_name))
+            cfg.update(
                 local_attn_size=local_attn_size,
                 sink_size=sink_size,
                 enable_tokencat=True,

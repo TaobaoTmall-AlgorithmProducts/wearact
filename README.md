@@ -61,6 +61,7 @@ https://github.com/user-attachments/assets/1dd10027-d54e-4975-b640-fe2c795cf4f3
 
 <h2 id="news">🔥 News</h2>
 
+- **2026.12.11** — Fixed a config initialization bug in `WanDiffusionWrapper` ([#3](https://github.com/TaobaoTmall-AlgorithmProducts/wearact/pull/3)) where causal window and `tokencat_y_timestep_zero` settings were ignored; **if you cloned earlier and encountered inference errors or degraded quality (color/face drift), please `git pull` the latest code**.
 - **2026.12.09** — Released the **`WearAct-480p`** streaming checkpoint, unified single-environment inference / benchmark / web-studio codebase, and **`WearAct-Bench`** dataset (on Hugging Face & ModelScope), alongside our **720p HD Online Interactive Demo**.
 - **2026.12.09** — Released the [**WearAct Technical Report (`arXiv:2612.13700`)**](https://arxiv.org/abs/2612.13700) and [**Project Homepage**](https://taobaotmall-algorithmproducts.github.io/wearact/), introducing prompt-free user–garment interaction modeling, **WearAlign**, and **Event-Guided Streaming RL**.
 

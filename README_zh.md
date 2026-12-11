@@ -60,6 +60,7 @@ https://github.com/user-attachments/assets/1dd10027-d54e-4975-b640-fe2c795cf4f3
 
 <h2 id="news">🔥 最新动态</h2>
 
+- **2026.12.11** — 修复了 `WanDiffusionWrapper` 初始化时未正确合并因果窗口与 `tokencat_y_timestep_zero` 配置的 Bug（[#3](https://github.com/TaobaoTmall-AlgorithmProducts/wearact/pull/3)）；**此前 clone 仓库并遇到推理报错或生成质量下降（偏色/人脸漂移）的同学，请 `git pull` 更新至最新代码**。
 - **2026.12.09** — 正式开源 **`WearAct-480p`** 流式模型权重、单一统一环境的推理 / 批推打分 / 实时 Web 工作台代码以及 **`WearAct-Bench`** 评测基准（同步支持 Hugging Face 与 ModelScope），并上线 **720p 高清在线交互体验 Demo**。
 - **2026.12.09** — 发布 [**WearAct 技术报告（`arXiv:2612.13700`）**](https://arxiv.org/abs/2612.13700) 与 [**官方项目主页**](https://taobaotmall-algorithmproducts.github.io/wearact/)，提出免动作提示词的人衣物理交互建模、**WearAlign** 图文视频首帧对齐以及 **事件引导流式强化学习（Event-Guided Streaming RL）**。
 

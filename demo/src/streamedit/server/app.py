@@ -1575,6 +1575,13 @@ def create_app(args: argparse.Namespace) -> FastAPI:
         def _close_session_sync(session_ref) -> None:
             with app.state.inference_lock:
                 session_ref.close()
+                # Each session runs on its own CUDA streams, and the caching
+                # allocator keeps freed blocks per stream, so without this every
+                # closed session strands ~9 GB until the GPU is full.
+                import torch
+                if torch.cuda.is_available():
+                    torch.cuda.synchronize()
+                    torch.cuda.empty_cache()
 
         async def _close_session_safely(session_ref, reason: str) -> None:
             try:
